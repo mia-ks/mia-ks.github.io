@@ -1,5 +1,5 @@
 import { writeFile, access } from 'node:fs/promises';
-const file = new URL('../src/data/contributions.json', import.meta.url);
+const file = new URL('../site/contributions.json', import.meta.url);
 try {
   const response = await fetch('https://github.com/users/mia-ks/contributions', { signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`GitHub returned ${response.status}`);

@@ -1,0 +1,154 @@
+/* Literata's stock metrics report a 1.47em tall box, which makes text highlights overprint
+   neighbouring lines. These overrides make the box exactly 1em. */
+@font-face{font-family:"Literata";font-style:normal;font-weight:200 900;font-display:swap;ascent-override:79%;descent-override:21%;line-gap-override:0%;src:url(fonts/literata.woff2) format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:200 900;font-display:swap;ascent-override:79%;descent-override:21%;line-gap-override:0%;src:url(fonts/literata-italic.woff2) format("woff2")}
+
+/* ---------- palette: two colors, nothing else ---------- */
+:root{
+ --pl:#e6dcc4;--il:#2b251a;
+ --pd:#15130f;--id:#d6ccb5;
+ --ui:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"Literata",Georgia,"Iowan Old Style",serif}
+/* registered as colors so the palette can crossfade (invert) instead of snapping */
+@property --paper{syntax:'<color>';inherits:true;initial-value:#e6dcc4}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#2b251a}
+:root{transition:--paper var(--td,0ms) ease-in-out,--ink var(--td,0ms) ease-in-out}
+:root,:root[data-theme="light"],:root[data-theme="dark"][data-neg]{--paper:var(--pl);--ink:var(--il);color-scheme:light}
+:root[data-theme="dark"],:root[data-theme="light"][data-neg]{--paper:var(--pd);--ink:var(--id);color-scheme:dark}
+/* traced footage keeps its lights light on either paper */
+.traced{--shade:var(--ink);--light:var(--paper)}
+:root[data-theme="dark"]:not([data-neg]) .traced,:root[data-theme="light"][data-neg] .traced{--shade:var(--paper);--light:var(--ink)}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{overflow-x:clip;background:var(--paper);color:var(--ink);font:19px/1.55 var(--serif)}
+::selection{background:var(--ink);color:var(--paper);text-shadow:none}
+h1{font:400 clamp(40px,8vw,76px)/1.04 var(--serif);letter-spacing:-.03em;margin:0 0 24px}
+h2{display:flex;justify-content:space-between;gap:16px;font:500 13px var(--ui);letter-spacing:.1em;text-transform:uppercase;margin:72px 0 28px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+h2 span{font-weight:400}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--ink);padding:4px 10px;border-radius:0}
+button:hover,button[aria-current="true"]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ico{width:1em;height:1em;vertical-align:-.12em}
+.label{display:block;font-size:11px;line-height:1.6;letter-spacing:.075em;border:0;padding:0;margin:0 0 26px}
+
+/* ---------- frame ---------- */
+/* 1180 = four 274px polaroids and three 28px gaps, which shows the 240px GIFs at exactly 1:1 */
+.wrap,.row{max-width:1180px;margin:0 auto}
+#live{padding:104px 24px 60px}
+#spacer{display:none}
+.scroll-effects #stage{position:fixed;inset:0;overflow:hidden}
+.scroll-effects #live{position:absolute;left:0;right:0;top:0;will-change:transform}
+.scroll-effects #spacer{display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink);
+ padding:calc(env(safe-area-inset-top,0px) + 12px) 24px 12px;font-family:var(--ui);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{color:inherit;text-decoration:none;font:500 22px var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.named .logo{visibility:hidden}
+nav,.tools{display:flex;gap:6px}
+.tools button{display:flex;align-items:center;gap:7px;line-height:18px;height:28px}
+.tools #flashbtn{width:28px;padding:0;justify-content:center}
+#flashbtn[aria-pressed="true"]{border-style:dashed}
+footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--ink);font:11px var(--ui);letter-spacing:.06em;text-transform:uppercase}
+.starred-name{position:relative;display:inline-block;padding:0 .04em;margin:.28em .04em 0}
+.name-stars{position:absolute;left:50%;top:-.35em;width:1.9em;height:.35em;transform:translateX(-50%);pointer-events:none}
+.name-stars i{position:absolute;left:var(--x);top:var(--y);width:var(--r);height:var(--r);background:var(--ink);border-radius:50%;transform:translate(-50%,-50%)}
+.name-stars i:nth-child(3n){clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%)}
+
+/* ---------- work: contact sheet ---------- */
+/* the field fills the first screen and leaves just enough room for the first row's heading to peek in */
+.hero{position:relative;margin:-32px calc(50% - 50vw) 0;height:calc(100svh - var(--head,53px) - 64px);min-height:420px}
+#field{position:relative;width:100%;height:100%;overflow:hidden;contain:strict;fill:var(--ink)}
+#field svg{position:absolute;display:block;overflow:visible}
+#field .night{opacity:0}
+:root[data-theme="dark"] #field .night{opacity:1}
+.sky{position:absolute;inset:0}
+.meteor{position:absolute;width:0;height:0}
+.meteor i{position:absolute;right:0;top:-2px;height:4px;background:var(--ink);clip-path:polygon(0 50%,100% 0,100% 100%);transform-origin:100% 50%}
+#field .meteor svg{left:-9px;top:-9px;width:18px;height:18px}
+.plants{position:absolute;inset:0;fill:none;stroke:var(--ink);stroke-linecap:round;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.plants svg{will-change:transform;animation:sway 10s steps(8) infinite}.away .plants svg{animation-play-state:paused}}
+/* 16 small steps a second, all in time with each other, so the browser only has to repaint 16 times a second */
+@keyframes sway{0%,100%{transform:skewX(calc(var(--sway)*0 + 2deg))}5%{transform:skewX(calc(var(--sway)*0.15 + 1.71deg))}10%{transform:skewX(calc(var(--sway)*0.5 + 1deg))}15%{transform:skewX(calc(var(--sway)*0.85 + 0.29deg))}20%{transform:skewX(calc(var(--sway)*1 + 0deg))}25%{transform:skewX(calc(var(--sway)*0.85 + -0.15deg))}30%{transform:skewX(calc(var(--sway)*0.5 + -0.5deg))}35%{transform:skewX(calc(var(--sway)*0.15 + -0.85deg))}40%{transform:skewX(calc(var(--sway)*0 + -1deg))}45%{transform:skewX(calc(var(--sway)*0.1 + -0.85deg))}50%{transform:skewX(calc(var(--sway)*0.35 + -0.5deg))}55%{transform:skewX(calc(var(--sway)*0.6 + -0.15deg))}60%{transform:skewX(calc(var(--sway)*0.7 + 0deg))}65%{transform:skewX(calc(var(--sway)*0.6 + 0.15deg))}70%{transform:skewX(calc(var(--sway)*0.35 + 0.5deg))}75%{transform:skewX(calc(var(--sway)*0.1 + 0.85deg))}80%{transform:skewX(calc(var(--sway)*0 + 1deg))}85%{transform:skewX(calc(var(--sway)*0 + 1.15deg))}90%{transform:skewX(calc(var(--sway)*0 + 1.5deg))}95%{transform:skewX(calc(var(--sway)*0 + 1.85deg))}}
+.hero h1{position:absolute;left:max(24px,calc(50vw - 590px));top:13%;margin:0;font-size:clamp(52px,8.6vw,116px);line-height:.95;pointer-events:none}
+.hero h1 em{display:block;margin-left:.5em}
+#projects>h2:first-child{margin-top:22px}
+.sheet{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px}
+.proj>p{margin:0;padding:0 4px;font-size:16px;line-height:1.45}
+.proj>.meta{margin-top:8px;font:11px/1.5 var(--ui)}
+.polaroid{position:relative;margin-bottom:22px;padding:16px 16px 0;border:1px solid var(--ink);border-radius:5px;
+ box-shadow:4px 4px 0 -1px var(--paper),4px 4px 0 0 var(--ink);transform:rotate(-1.1deg)}
+.proj:nth-child(even) .polaroid{transform:rotate(1.2deg)}
+.proj:nth-child(3n) .polaroid{transform:rotate(-.5deg)}
+.photo{position:relative;aspect-ratio:1;border-radius:2px;outline:1px solid var(--ink)}
+.photo>svg{display:block;width:100%;height:100%}
+.demo{position:absolute;inset:0;width:100%;height:100%;border-radius:2px}
+:root:not([data-theme="dark"]):not([data-neg]) .demo.dark,:root[data-theme="dark"][data-neg] .demo.dark,
+:root[data-theme="dark"]:not([data-neg]) .demo.light,:root[data-theme="light"][data-neg] .demo.light{display:none}
+.proj h3{display:flex;align-items:center;min-height:52px;margin:0;padding-right:32px;font:italic 500 21px/1.1 var(--serif);letter-spacing:-.01em}
+.proj h3 a{text-decoration:none}
+.proj h3 a:hover{text-decoration:underline}
+.proj h3 .ico{width:.6em;height:.6em;margin-left:.3em;vertical-align:.1em}
+.play{position:absolute;right:14px;bottom:13px;width:26px;height:26px;padding:0;display:grid;place-items:center;font-size:11px}
+.play::after{content:"";position:absolute;inset:-9px}   /* a finger-sized target around a small button */
+
+/* ---------- about ---------- */
+.about-body{display:grid;grid-template-columns:1.6fr 1fr;gap:64px;padding:48px 0 56px}
+.about-story>p{font-size:20px;line-height:1.65;margin-bottom:22px;max-width:52ch}
+.about-github{display:inline-flex;gap:28px;align-items:center;font:12px/1.4 var(--ui);text-decoration:none;border-bottom:1px solid var(--ink);padding:8px 0;margin-top:8px}
+.contributions{border-left:1px dotted var(--ink);padding-left:32px}
+.contributions .label{margin-bottom:8px}
+#cal-total,.cal-key{font:10px/1.5 var(--ui);margin-bottom:20px}
+#calendar svg{display:block;width:100%;max-width:250px;height:auto}
+.cal-key{display:flex;align-items:center;gap:5px;margin:16px 0 0}
+.cal-key i{width:9px;height:9px;border:1px solid var(--ink)}
+.cal-key .l1{background:repeating-linear-gradient(135deg,var(--ink) 0 .7px,var(--paper) .7px 4px)}
+.cal-key .l2{background:repeating-linear-gradient(135deg,var(--ink) 0 1.2px,var(--paper) 1.2px 3px)}
+.cal-key .l3{background:repeating-linear-gradient(135deg,var(--ink) 0 1.4px,var(--paper) 1.4px 2px)}
+.cal-key .l4{background:var(--ink)}
+.colophon{font:12px/1.7 var(--ui);max-width:62ch;margin:0}
+.about-sheet:not([hidden])~footer{margin-top:40px}
+
+/* ---------- ink ---------- */
+/* note that drifts out from the flash button: halftone text, written left to right, then dispersed into dots */
+#tip{position:fixed;z-index:250;pointer-events:none;white-space:nowrap;opacity:0;font:12px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;
+ -webkit-mask:radial-gradient(circle closest-side,#000 85%,transparent 100%) 0 0/2px 2px;mask:radial-gradient(circle closest-side,#000 85%,transparent 100%) 0 0/2px 2px}
+#tip span{display:inline-block}
+#tip .in{-webkit-mask:linear-gradient(90deg,#000 33.3%,transparent 66.6%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,#000 33.3%,transparent 66.6%) 100% 0/300% 100% no-repeat}
+#tip .out{-webkit-mask:linear-gradient(90deg,transparent 33.3%,#000 66.6%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,transparent 33.3%,#000 66.6%) 100% 0/300% 100% no-repeat}
+#tip.go{animation:tipdots 2.6s linear forwards}
+#tip.go .in{animation:tipsweep .7s ease-out forwards}
+#tip.go .out{animation:tipsweep 1s ease-in 1.5s forwards}
+@keyframes tipsweep{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes tipdots{0%,55%{opacity:1;-webkit-mask-size:2px 2px;mask-size:2px 2px}100%{opacity:1;-webkit-mask-size:4px 4px;mask-size:4px 4px}}
+/* the cursor is two stacked "difference" layers whose colors are solved so that paper becomes ink and ink becomes paper, exactly, in both themes */
+#ink,#ink2{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:300;pointer-events:none;mix-blend-mode:difference}
+#ink2{z-index:301}
+:root:not(.scroll-effects) :is(#ink,#ink2){display:none}
+.scroll-effects *{cursor:none!important}
+
+/* ---------- smaller screens ---------- */
+@media(max-width:1000px){.sheet{grid-template-columns:repeat(2,1fr)}[data-page="work"]{max-width:640px;margin-inline:auto}}
+@media(max-width:640px){
+ header{padding-left:16px;padding-right:16px}
+ #live{padding-left:16px;padding-right:16px}
+ .row{gap:6px 8px;flex-wrap:wrap}
+ .logo{font-size:17px}
+ nav,.tools{gap:4px}
+ nav button{padding:4px 7px}
+ .tools button{width:28px;padding:0;justify-content:center}
+ .tools button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ h2{margin-top:52px}
+ .sheet{gap:32px 16px}
+ .polaroid{padding:9px 9px 0;margin-bottom:14px}
+ .proj h3{min-height:42px;font-size:16px;padding-right:26px}
+ .play{right:8px;bottom:9px;width:24px;height:24px}
+ .proj>p{font-size:15px;line-height:1.4;padding:0}
+ .about-body{grid-template-columns:1fr;gap:36px;padding:30px 0 36px}
+ .about-story>p{font-size:18px}
+ .contributions{border-left:0;border-top:1px dotted var(--ink);padding:28px 0 0}
+}
+@media(prefers-reduced-motion:reduce){#tip.go,#tip.go .in,#tip.go .out{animation-duration:.01s}#tip.go .out{animation-delay:1.8s}}

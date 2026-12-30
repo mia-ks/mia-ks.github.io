@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nothing here · mia under stars</title>
+<script>
+/* project pages from the old site all live on the front page now */
+if(location.pathname.startsWith('/projects/'))location.replace('/');
+document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'
+</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body><main id="live"><div class="wrap"><h1>Nothing but <em>stars</em> here.</h1><p class="lede"><a href="/">Back to the work</a></p></div></main></body>
+</html>

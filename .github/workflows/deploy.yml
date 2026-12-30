@@ -1,8 +1,10 @@
-name: Deploy Astro site to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '23 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,18 +22,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
       - name: Set up GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Build site
-        run: bun run build
+      - name: Refresh the contribution calendar
+        run: node scripts/sync-contributions.mjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     environment:
