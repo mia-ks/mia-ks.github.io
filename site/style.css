@@ -38,7 +38,7 @@ button:hover,button[aria-current="true"]{background:var(--ink);color:var(--paper
 /* ---------- frame ---------- */
 /* 1180 = four 274px polaroids and three 28px gaps, which shows the 240px GIFs at exactly 1:1 */
 .wrap,.row{max-width:1180px;margin:0 auto}
-#live{padding:104px 24px 60px}
+#live{padding:104px 24px 0}
 #spacer{display:none}
 .scroll-effects #stage{position:fixed;inset:0;overflow:hidden}
 .scroll-effects #live{position:absolute;left:0;right:0;top:0;will-change:transform}
@@ -52,7 +52,9 @@ nav,.tools{display:flex;gap:6px}
 .tools button{display:flex;align-items:center;gap:7px;line-height:18px;height:28px}
 .tools #flashbtn{width:28px;padding:0;justify-content:center}
 #flashbtn[aria-pressed="true"]{border-style:dashed}
-footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--ink);font:11px var(--ui);letter-spacing:.06em;text-transform:uppercase}
+/* the bottom of the page is down under, so its landscape hangs upside down */
+footer{position:relative;margin:88px calc(50% - 50vw) 0;height:clamp(380px,40vw,520px)}
+footer p{position:absolute;left:max(24px,calc(50vw - 590px));bottom:18px;margin:0;font:11px var(--ui);letter-spacing:.06em;text-transform:uppercase}
 .starred-name{position:relative;display:inline-block;padding:0 .04em;margin:.28em .04em 0}
 .name-stars{position:absolute;left:50%;top:-.35em;width:1.9em;height:.35em;transform:translateX(-50%);pointer-events:none}
 .name-stars i{position:absolute;left:var(--x);top:var(--y);width:var(--r);height:var(--r);background:var(--ink);border-radius:50%;transform:translate(-50%,-50%)}
@@ -61,16 +63,24 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--ink);font:11p
 /* ---------- work: contact sheet ---------- */
 /* the field fills the first screen and leaves just enough room for the first row's heading to peek in */
 .hero{position:relative;margin:-32px calc(50% - 50vw) 0;height:calc(100svh - var(--head,53px) - 64px);min-height:420px}
-#field{position:relative;width:100%;height:100%;overflow:hidden;contain:strict;fill:var(--ink)}
-#field svg{position:absolute;display:block;overflow:visible}
-#field .night{opacity:0}
-:root[data-theme="dark"] #field .night{opacity:1}
+#field,#under{position:relative;width:100%;height:100%;overflow:hidden;contain:strict;fill:var(--ink)}
+#under{transform:rotate(180deg)}
+#field svg,#under svg{position:absolute;display:block;overflow:visible}
+.night{opacity:0}
+:root[data-theme="dark"] .night{opacity:1}
 .sky{position:absolute;inset:0}
 .meteor{position:absolute;width:0;height:0}
 .meteor i{position:absolute;right:0;top:-2px;height:4px;background:var(--ink);clip-path:polygon(0 50%,100% 0,100% 100%);transform-origin:100% 50%}
-#field .meteor svg{left:-9px;top:-9px;width:18px;height:18px}
+.sky .meteor svg{left:-9px;top:-9px;width:18px;height:18px}
+.spin,.roo,.roo div{position:absolute;width:0;height:0}
+#under .wheel{left:calc(-30px*var(--s));top:calc(-30px*var(--s));width:calc(60px*var(--s));height:calc(60px*var(--s))}
+.roo{left:0;transform:translateX(30vw)}
 .plants{position:absolute;inset:0;fill:none;stroke:var(--ink);stroke-linecap:round;pointer-events:none}
-@media(prefers-reduced-motion:no-preference){.plants svg{will-change:transform;animation:sway 10s steps(8) infinite}.away .plants svg{animation-play-state:paused}}
+@media(prefers-reduced-motion:no-preference){.plants svg{will-change:transform;animation:sway 10s steps(8) infinite}.wheel{animation:turn 7s steps(112) infinite}.roo{animation:cross var(--time) linear infinite}.roo div{animation:hop .75s infinite}
+ .away :is(.plants svg,.wheel,.roo,.roo div){animation-play-state:paused!important}}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes cross{from{transform:translateX(var(--from))}to{transform:translateX(var(--to))}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(4deg);animation-timing-function:cubic-bezier(.2,.6,.5,1)}48%{transform:translateY(-30px) rotate(-7deg);animation-timing-function:cubic-bezier(.5,0,.8,.4)}92%{transform:translateY(0) rotate(6deg)}}
 /* 16 small steps a second, all in time with each other, so the browser only has to repaint 16 times a second */
 @keyframes sway{0%,100%{transform:skewX(calc(var(--sway)*0 + 2deg))}5%{transform:skewX(calc(var(--sway)*0.15 + 1.71deg))}10%{transform:skewX(calc(var(--sway)*0.5 + 1deg))}15%{transform:skewX(calc(var(--sway)*0.85 + 0.29deg))}20%{transform:skewX(calc(var(--sway)*1 + 0deg))}25%{transform:skewX(calc(var(--sway)*0.85 + -0.15deg))}30%{transform:skewX(calc(var(--sway)*0.5 + -0.5deg))}35%{transform:skewX(calc(var(--sway)*0.15 + -0.85deg))}40%{transform:skewX(calc(var(--sway)*0 + -1deg))}45%{transform:skewX(calc(var(--sway)*0.1 + -0.85deg))}50%{transform:skewX(calc(var(--sway)*0.35 + -0.5deg))}55%{transform:skewX(calc(var(--sway)*0.6 + -0.15deg))}60%{transform:skewX(calc(var(--sway)*0.7 + 0deg))}65%{transform:skewX(calc(var(--sway)*0.6 + 0.15deg))}70%{transform:skewX(calc(var(--sway)*0.35 + 0.5deg))}75%{transform:skewX(calc(var(--sway)*0.1 + 0.85deg))}80%{transform:skewX(calc(var(--sway)*0 + 1deg))}85%{transform:skewX(calc(var(--sway)*0 + 1.15deg))}90%{transform:skewX(calc(var(--sway)*0 + 1.5deg))}95%{transform:skewX(calc(var(--sway)*0 + 1.85deg))}}
 .hero h1{position:absolute;left:max(24px,calc(50vw - 590px));top:13%;margin:0;font-size:clamp(52px,8.6vw,116px);line-height:.95;pointer-events:none}
@@ -110,7 +120,6 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--ink);font:11p
 .cal-key .l3{background:repeating-linear-gradient(135deg,var(--ink) 0 1.4px,var(--paper) 1.4px 2px)}
 .cal-key .l4{background:var(--ink)}
 .colophon{font:12px/1.7 var(--ui);max-width:62ch;margin:0}
-.about-sheet:not([hidden])~footer{margin-top:40px}
 
 /* ---------- ink ---------- */
 /* note that drifts out from the flash button: halftone text, written left to right, then dispersed into dots */
@@ -137,6 +146,7 @@ footer{margin-top:72px;padding-top:16px;border-top:1px solid var(--ink);font:11p
  #live{padding-left:16px;padding-right:16px}
  .row{gap:6px 8px;flex-wrap:wrap}
  .logo{font-size:17px}
+ .hero h1,footer p{left:16px}
  nav,.tools{gap:4px}
  nav button{padding:4px 7px}
  .tools button{width:28px;padding:0;justify-content:center}
