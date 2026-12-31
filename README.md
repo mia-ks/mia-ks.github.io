@@ -21,4 +21,4 @@ The page uses two colors that can swap. Type is Literata and IBM Plex Mono.
 
 `site/contributions.json` is refreshed on every deploy and once a day by the GitHub workflow.
 
-`site/field.js` draws the wheat field at the top and the outback in the footer.
+`site/sky.js` draws the wheat field at the top and the outback in the footer, in a worker. `site/field.js` connects it to the page.
